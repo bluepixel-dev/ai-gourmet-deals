@@ -34,5 +34,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'hotpepper' => [
+        'key' => env('HOTPEPPER_API_KEY'),
+        'base_url' => 'https://webservice.recruit.co.jp/hotpepper',
+    ],
 
 ];
