@@ -15,25 +15,40 @@ class HotPepperClient
     {
         $cacheKey = 'hotpepper:gourmet:' . md5(json_encode($params));
 
-        return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($params) {
-            $response = Http::baseUrl(config('services.hotpepper.base_url'))
-                ->timeout(10)
-                ->retry(2, 500)
-                ->get('/gourmet/v1/', [
-                    ...$params,
-                    'key' => config('services.hotpepper.key'),
-                    'format' => 'json',
-                ])
-                ->throw()
-                ->json();
+        return Cache::remember($cacheKey, now()->addMinutes(30),
+            fn () => $this->get('/gourmet/v1/', $params));
+    }
 
-            if (isset($response['results']['error'])) {
-                throw new RuntimeException(
-                    $response['results']['error'][0]['message'] ?? 'HotPepper API error'
-                );
-            }
+    /**
+     * 検索用ディナー予算マスタ（1日キャッシュ）
+     *
+     * @return array<int, array{code: string, name: string}>
+     */
+    public function budgets(): array
+    {
+        return Cache::remember('hotpepper:budgets', now()->addDay(),
+            fn () => $this->get('/budget/v1/', [])['budget'] ?? []);
+    }
 
-            return $response['results'];
-        });
+    private function get(string $path, array $params): array
+    {
+        $response = Http::baseUrl(config('services.hotpepper.base_url'))
+            ->timeout(10)
+            ->retry(2, 500)
+            ->get($path, [
+                ...$params,
+                'key' => config('services.hotpepper.key'),
+                'format' => 'json',
+            ])
+            ->throw()
+            ->json();
+
+        if (isset($response['results']['error'])) {
+            throw new RuntimeException(
+                $response['results']['error'][0]['message'] ?? 'HotPepper API error'
+            );
+        }
+
+        return $response['results'];
     }
 }
