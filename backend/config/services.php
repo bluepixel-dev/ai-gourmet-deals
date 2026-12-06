@@ -38,5 +38,9 @@ return [
         'key' => env('HOTPEPPER_API_KEY'),
         'base_url' => 'https://webservice.recruit.co.jp/hotpepper',
     ],
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ANTHROPIC_MODEL', 'claude-haiku-5-5'),
+    ],
 
 ];

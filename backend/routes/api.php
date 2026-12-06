@@ -9,3 +9,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/restaurants', [RestaurantController::class, 'search']);
+
+Route::get('/ai-search', [RestaurantController::class, 'aiSearch'])
+    ->middleware('throttle:10,1'); // 1分間に10回まで（AIの費用を守る）
