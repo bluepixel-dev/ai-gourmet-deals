@@ -42,8 +42,12 @@ class RestaurantController extends Controller
 
         $results = $client->searchGourmet([...$conditions, 'count' => 10]);
 
+        $budgetLabel = collect($client->budgets())
+            ->firstWhere('code', $conditions['budget'] ?? null)['name'] ?? null;
+
         return response()->json([
-            'conditions' => $conditions,
+            'conditions'   => $conditions,
+            'budget_label' => $budgetLabel,
             ...$this->formatResults($results),
         ]);
     }
