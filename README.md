@@ -1,12 +1,13 @@
-# ai-gourmet-deals
 # AI グルメ検索（ai-gourmet-deals）
+
+[![CI](https://github.com/bluepixel-dev/ai-gourmet-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/bluepixel-dev/ai-gourmet-deals/actions/workflows/ci.yml)
 
 ふだんの言葉で飲食店を探せる、AIを使ったグルメ検索アプリです。
 
 「渋谷で4人、個室、飲み放題、予算4000円、クーポンある店」のように入力すると、
 AI（Claude）が文章を検索条件に変換し、ホットペッパーグルメから条件に合うお店を表示します。
 
-![img.png](img.png)
+![画面イメージ](docs/screenshot.png)
 
 ## 主な機能
 
