@@ -77,4 +77,38 @@ class AiSearchApiTest extends TestCase
 
         $this->getJson(self::URL)->assertStatus(429);
     }
+
+    #[Test]
+    public function サイト全体で1日の上限を超えると429とメッセージを返す(): void
+    {
+        config(['services.anthropic.daily_limit' => 2]);
+        $this->fakeAllApis();
+
+        $this->getJson(self::URL)->assertOk();
+        $this->getJson(self::URL)->assertOk();
+
+        $this->getJson(self::URL)
+            ->assertStatus(429)
+            ->assertJsonPath('message', '本日の検索回数の上限に達しました。明日またお試しください。');
+    }
+
+    #[Test]
+    public function 許可していないオリジンにはCORSで許可を与えない(): void
+    {
+        $this->fakeAllApis();
+
+        $this->withHeaders(['Origin' => 'http://localhost:3000'])
+            ->getJson(self::URL)
+            ->assertHeader('Access-Control-Allow-Origin', 'http://localhost:3000');
+
+        // 許可していないオリジンには、そのオリジンを許可するヘッダーを返さない
+        // （ブラウザはヘッダーの値と自分のオリジンを比べ、一致しなければブロックする）
+        $response = $this->withHeaders(['Origin' => 'https://evil.example.com'])
+            ->getJson(self::URL);
+
+        $this->assertNotSame(
+            'https://evil.example.com',
+            $response->headers->get('Access-Control-Allow-Origin')
+        );
+    }
 }

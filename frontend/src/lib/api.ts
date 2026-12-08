@@ -9,9 +9,7 @@ export async function aiSearch(query: string): Promise<AiSearchResponse> {
     });
 
     if (!res.ok) {
-        if (res.status === 429) {
-            throw new Error("検索回数が多すぎます。1分ほど待ってからお試しください。");
-        }
+        // バックエンドが返すメッセージ（回数制限など）をそのまま表示する
         const body = await res.json().catch(() => null);
         throw new Error(body?.message ?? "検索に失敗しました。時間をおいてお試しください。");
     }
