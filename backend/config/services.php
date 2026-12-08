@@ -41,6 +41,8 @@ return [
     'anthropic' => [
         'key' => env('ANTHROPIC_API_KEY'),
         'model' => env('ANTHROPIC_MODEL', 'claude-haiku-5-5'),
+        // AI検索のサイト全体での1日あたりの上限回数
+        'daily_limit' => (int) env('AI_SEARCH_DAILY_LIMIT', 200),
     ],
 
 ];
