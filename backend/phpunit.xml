@@ -31,5 +31,7 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="HOTPEPPER_API_KEY" value="test-hotpepper-key"/>
+        <env name="ANTHROPIC_API_KEY" value="test-anthropic-key"/>
     </php>
 </phpunit>
