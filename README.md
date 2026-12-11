@@ -2,6 +2,15 @@
 
 [![CI](https://github.com/bluepixel-dev/ai-gourmet-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/bluepixel-dev/ai-gourmet-deals/actions/workflows/ci.yml)
 
+## デモ
+
+🔗 **https://gourmet.mytorchlight.net**
+
+例：「渋谷で4000円以内、個室のある居酒屋」と入力してみてください。
+
+- AI 検索は1日200回までの制限があります（コスト対策）
+- API: https://api.mytorchlight.net（Laravel / AWS EC2）
+
 ふだんの言葉で飲食店を探せる、AIを使ったグルメ検索アプリです。
 
 「渋谷で4人、個室、飲み放題、予算4000円、クーポンある店」のように入力すると、
