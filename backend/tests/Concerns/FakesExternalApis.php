@@ -65,6 +65,8 @@ trait FakesExternalApis
             'name' => 'テスト居酒屋 渋谷店',
             'address' => '東京都渋谷区道玄坂1-1-1',
             'station_name' => '渋谷',
+            'lat' => 35.6580339,
+            'lng' => 139.7016358,
             'genre' => ['name' => '居酒屋'],
             'budget' => ['name' => '3001～4000円'],
             'catch' => '完全個室あり',
