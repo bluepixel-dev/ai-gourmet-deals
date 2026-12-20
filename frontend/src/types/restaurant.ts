@@ -8,6 +8,8 @@ export type Shop = {
     catch: string | null;
     photo: string | null;
     url: string | null;
+    lat: number | null;
+    lng: number | null;
     has_coupon: boolean;
     coupon_url: string | null;
 };
@@ -25,9 +27,12 @@ export type SearchConditions = {
     midnight?: number;
 };
 
-export type AiSearchResponse = {
-    conditions: SearchConditions;
-    budget_label: string | null;
+export type RestaurantSearchResponse = {
     total: number;
     shops: Shop[];
+};
+
+export type AiSearchResponse = RestaurantSearchResponse & {
+    conditions: SearchConditions;
+    budget_label: string | null;
 };
