@@ -1,7 +1,16 @@
 import Image from "next/image";
+import { distanceToShop, formatDistance, walkMinutes } from "@/lib/geo";
+import type { LatLng } from "@/types/geo";
 import type { Shop } from "@/types/restaurant";
 
-export function ShopCard({ shop }: { shop: Shop }) {
+type Props = {
+    shop: Shop;
+    /** 現在地検索のときだけ渡す（距離を表示する） */
+    origin?: LatLng;
+};
+export function ShopCard({ shop, origin }: Props) {
+    const distance = origin ? distanceToShop(origin, shop) : null;
+
     return (
         <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <div className="relative h-48 w-full bg-gray-100">
@@ -25,6 +34,11 @@ export function ShopCard({ shop }: { shop: Shop }) {
                 <p className="text-xs text-gray-500">
                     {[shop.genre, shop.station && `${shop.station}駅`].filter(Boolean).join(" ・ ")}
                 </p>
+                {distance !== null && (
+                    <p className="text-sm font-bold text-orange-700">
+                        📍 {formatDistance(distance)}（徒歩{walkMinutes(distance)}分）
+                    </p>
+                )}
                 <h2 className="text-lg font-bold leading-snug text-gray-900">{shop.name}</h2>
                 {shop.catch && <p className="text-sm text-gray-600">{shop.catch}</p>}
                 {shop.budget && <p className="text-sm font-medium text-gray-800">予算：{shop.budget}</p>}

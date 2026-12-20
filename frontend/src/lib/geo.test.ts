@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { distanceMeters, formatDistance, walkMinutes } from "@/lib/geo";
+import { distanceMeters, distanceToShop, formatDistance, isRangeCode, sortByDistance, walkMinutes } from "@/lib/geo";
 import type { LatLng } from "@/types/geo";
+import type { Shop } from "@/types/restaurant";
 
 const tokyoStation: LatLng = { lat: 35.681236, lng: 139.767125 };
 const shinjukuStation: LatLng = { lat: 35.690921, lng: 139.700258 };
@@ -51,5 +52,42 @@ describe("walkMinutes", () => {
         [400, 5],
     ])("%d m → 徒歩 %d 分", (input, expected) => {
         expect(walkMinutes(input)).toBe(expected);
+    });
+});
+
+const shopAt = (id: string, lat: number | null, lng: number | null): Shop => ({
+    id, name: id, address: "", station: null, genre: null, budget: null, catch: null,
+    photo: null, url: null, lat, lng, has_coupon: false, coupon_url: null,
+});
+
+describe("isRangeCode", () => {
+    it.each([1, 3, 5])("%d は範囲コード", (v) => expect(isRangeCode(v)).toBe(true));
+    it.each([0, 6, 1.5])("%d は範囲コードではない", (v) => expect(isRangeCode(v)).toBe(false));
+});
+
+describe("distanceToShop", () => {
+    it("座標のない店は null", () => {
+        expect(distanceToShop(tokyoStation, shopAt("a", null, null))).toBeNull();
+    });
+
+    it("座標がある店は距離を返す", () => {
+        const d = distanceToShop(tokyoStation, shopAt("b", shinjukuStation.lat, shinjukuStation.lng));
+        expect(d).toBeGreaterThan(6100);
+    });
+});
+
+describe("sortByDistance", () => {
+    const far = shopAt("far", shinjukuStation.lat, shinjukuStation.lng);
+    const near = shopAt("near", 35.6815, 139.7672);
+    const unknown = shopAt("unknown", null, null);
+    const shops = [unknown, far, near];
+
+    it("近い順に並び、座標のない店は最後", () => {
+        expect(sortByDistance(tokyoStation, shops).map((s) => s.id)).toEqual(["near", "far", "unknown"]);
+    });
+
+    it("元の配列は変更しない", () => {
+        sortByDistance(tokyoStation, shops);
+        expect(shops.map((s) => s.id)).toEqual(["unknown", "far", "near"]);
     });
 });
